@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<!--
+  newhan_profile — 한덕환 개인 홈페이지
+  버전: v1.0
+  업데이트: 2026-08-21
+  변경사항: 최초 제작 (사진 미삽입 상태)
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한덕환 | 이제는, 좋아하는 일만 하는 사람</title>
+<meta name="description" content="small N잡러 한덕환 — AI컨설턴트 · 유튜브작가 · 수필작가 · 길여행가 · 전문강사">
+<meta property="og:title" content="한덕환 | 이제는, 좋아하는 일만 하는 사람">
+<meta property="og:description" content="small N잡러 한덕환 — AI컨설턴트 · 유튜브작가 · 수필작가 · 길여행가 · 전문강사">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ▼▼▼ 사진 넣는 곳 — 여기만 고치시면 됩니다 ▼▼▼
+   따옴표 "" 안에 사진 주소를 넣으세요.
+   비워두면 임시 배경(초록 그러데이션)이 나옵니다.
+   ═══════════════════════════════════════════════════════════ */
+const PHOTOS = {
+  heroLife : "",   // life 첫 화면 배경 — 걷는 뒷모습 (가로로 긴 사진 권장)
+  heroBiz  : "",   // biz  첫 화면 배경 — 탁 트인 능선 등 (가로로 긴 사진 권장)
+  profile  : ""    // '지금 하는 일' 섹션 — 프로필 사진 (정사각형 권장)
+};
+/* ▲▲▲ 여기까지 ▲▲▲ */
+</script>
+
+<style>
+:root{
+  --ink:      #16241D;   /* 먹빛 — 가장 진한 초록 */
+  --moss:     #4E6B57;   /* 이끼 */
+  --sage:     #8CA292;   /* 흐린 초록 */
+  --paper:    #EFF1EC;   /* 안개 — 배경 */
+  --white:    #FBFCFA;
+  --marker:   #C08A26;   /* 표식 — 둘레길 리본색 */
+  --line:     rgba(22,36,29,.14);
+
+  --f-disp: 'Gowun Batang', serif;
+  --f-body: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+
+  --col: 680px;
+  --rail: 34px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+
+/* ── 첫 화면 ─────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:flex-end;
+  padding:clamp(28px,6vw,72px);
+  color:var(--white);
+  background:var(--ink);
+  background-size:cover;
+  background-position:center;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(175deg,rgba(12,24,18,.30) 0%,rgba(12,24,18,.55) 55%,rgba(12,24,18,.88) 100%);
+}
+.hero.is-placeholder{
+  background-image:
+    radial-gradient(120% 80% at 20% 0%,#3E5A47 0%,transparent 60%),
+    linear-gradient(160deg,#22382B 0%,#16241D 100%);
+}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--col)}
+
+.hero h1{
+  font-family:var(--f-disp);
+  font-weight:700;
+  font-size:clamp(2.1rem,7.2vw,3.7rem);
+  line-height:1.34;
+  letter-spacing:-.01em;
+  margin-bottom:.7em;
+}
+.hero p.lead{
+  font-size:clamp(1rem,2.6vw,1.22rem);
+  line-height:1.85;
+  color:rgba(255,255,255,.9);
+  margin-bottom:2.4em;
+  max-width:30ch;
+}
+.hero .axes{
+  font-size:clamp(.82rem,2.2vw,.95rem);
+  color:var(--marker);
+  letter-spacing:.02em;
+  margin-bottom:1.5em;
+}
+.sig{border-top:1px solid rgba(255,255,255,.22);padding-top:1.15em}
+.sig .nm{
+  font-family:var(--f-disp);font-weight:700;
+  font-size:clamp(1.05rem,3vw,1.3rem);
+  letter-spacing:.02em;
+}
+.sig .rl{
+  font-size:clamp(.78rem,2.1vw,.88rem);
+  color:rgba(255,255,255,.68);
+  line-height:1.7;margin-top:.3em;
+}
+.sig .rl b{color:var(--marker);font-weight:600}
+
+.scroll-cue{
+  position:absolute;left:clamp(28px,6vw,72px);bottom:0;z-index:2;
+  width:1px;height:52px;background:linear-gradient(var(--marker),transparent);
+  transform:translateY(100%);
+}
+
+/* ── 본문 ────────────────────────────────── */
+main{
+  max-width:calc(var(--col) + var(--rail) + 24px);
+  margin:0 auto;
+  padding:clamp(64px,11vw,124px) 24px clamp(56px,9vw,96px);
+}
+.trail{position:relative;padding-left:var(--rail)}
+.trail::before{
+  content:"";position:absolute;left:5px;top:12px;bottom:12px;
+  width:1px;background:var(--line);
+}
+
+section{position:relative;padding-bottom:clamp(56px,9vw,92px)}
+section::before{
+  content:"";position:absolute;left:calc(-1 * var(--rail) + 1px);top:11px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--moss);
+}
+section.mark::before{background:var(--marker);border-color:var(--marker)}
+
+.label{
+  font-size:.72rem;font-weight:600;
+  letter-spacing:.22em;color:var(--marker);
+  margin-bottom:1.5em;
+}
+h2{
+  font-family:var(--f-disp);font-weight:700;
+  font-size:clamp(1.45rem,4.4vw,2.05rem);
+  line-height:1.5;letter-spacing:-.01em;
+  margin-bottom:1em;
+}
+p{margin-bottom:1.1em;color:#22342B}
+p:last-child{margin-bottom:0}
+.dim{color:var(--moss)}
+.quiet{font-family:var(--f-disp);font-size:1.06em;line-height:1.9;color:var(--moss)}
+
+/* 항목 */
+.items{margin:2em 0 0}
+.item{padding:1.35em 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item h3{
+  font-size:1.02rem;font-weight:600;
+  margin-bottom:.3em;letter-spacing:-.01em;
+}
+.item p{font-size:.96rem;color:var(--moss);margin:0;line-height:1.8}
+
+/* 이력 목록 */
+.facts{list-style:none;margin-top:1.6em}
+.facts li{
+  padding:.62em 0 .62em 1.1em;position:relative;
+  font-size:.97rem;color:#22342B;line-height:1.7;
+}
+.facts li::before{
+  content:"";position:absolute;left:0;top:1.18em;
+  width:4px;height:1px;background:var(--sage);
+}
+.facts li.hi{color:var(--ink);font-weight:600}
+.facts li.hi::before{background:var(--marker);width:7px}
+
+/* 사진 */
+.photo{
+  width:100%;aspect-ratio:1/1;max-width:230px;
+  border-radius:2px;object-fit:cover;display:block;
+  margin-bottom:2.2em;
+}
+.photo-ph{
+  width:100%;aspect-ratio:1/1;max-width:230px;
+  margin-bottom:2.2em;border:1px dashed var(--sage);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;color:var(--sage);letter-spacing:.06em;
+  background:rgba(140,162,146,.07);
+}
+
+/* 강조 문장 */
+.punch{
+  font-family:var(--f-disp);font-weight:700;
+  font-size:clamp(1.08rem,3.2vw,1.28rem);
+  line-height:1.72;color:var(--ink);
+  border-left:2px solid var(--marker);
+  padding-left:1.05em;margin:1.8em 0 1.3em;
+}
+
+/* 맺음 */
+footer{
+  border-top:1px solid var(--line);
+  padding-top:2.4em;margin-top:.5em;
+}
+footer .nm{font-family:var(--f-disp);font-weight:700;font-size:1.2rem;margin-bottom:.9em}
+footer a{color:var(--moss);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--marker);border-color:var(--marker)}
+footer .row{font-size:.95rem;color:var(--moss);margin-bottom:.5em}
+footer .ver{font-size:.72rem;color:var(--sage);margin-top:1.6em;letter-spacing:.03em}
+#tel{display:none}
+#tel.on{display:block}
+
+/* 등장 */
+.rise{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  :root{--rail:24px}
+  main{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none;transition:none}
+}
+:focus-visible{outline:2px solid var(--marker);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- ══ 첫 화면 : life (교육 수강생용) ══ -->
+<header class="hero" id="hero-life">
+  <div class="hero-inner">
+    <h1>이제는,<br>좋아하는 일만 하는 사람</h1>
+    <p class="lead">30년을 걷고 나서야<br>내 길을 찾았습니다.</p>
+    <div class="sig">
+      <div class="nm">한덕환 · small N잡러</div>
+      <div class="rl">유튜브작가 · AI컨설턴트 · 수필작가 · 길여행가 · 전문강사</div>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</header>
+
+<!-- ══ 첫 화면 : biz (컨설팅 고객용) ══ -->
+<header class="hero" id="hero-biz" style="display:none">
+  <div class="hero-inner">
+    <h1>저도 개발자가 아닙니다.<br>그런데 필요한 시스템은<br>직접 만듭니다.</h1>
+    <div class="axes">AX 방향 설계 · AI 디지털 마케팅 · 바이브코딩 개발</div>
+    <p class="lead">소상공인과 소기업을 위한<br>AI 컨설팅</p>
+    <div class="sig">
+      <div class="nm">한덕환 · small N잡러</div>
+      <div class="rl"><b>AI컨설턴트</b> · 유튜브작가 · 수필작가 · 길여행가 · 전문강사</div>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</header>
+
+<main>
+<div class="trail">
+
+  <!-- 2. 지금 하는 일 -->
+  <section class="rise">
+    <div class="label">지금</div>
+    <div id="profile-slot"></div>
+    <h2>네 가지 일을 합니다.</h2>
+    <div class="items">
+      <div class="item">
+        <h3>유튜브작가</h3>
+        <p>혼자 걷는 길을 영상으로 남깁니다.</p>
+      </div>
+      <div class="item">
+        <h3>AI컨설턴트</h3>
+        <p>작은 가게와 작은 회사의 AI 전환을 돕습니다.</p>
+      </div>
+      <div class="item">
+        <h3>수필작가</h3>
+        <p>걸으며 만난 것들을 글로 씁니다.</p>
+      </div>
+      <div class="item">
+        <h3>길여행가 · 전문강사</h3>
+        <p>길을 안내하고, 배운 것을 나눕니다.</p>
+      </div>
+    </div>
+    <p class="quiet" style="margin-top:2em">하나씩 보면 다른 일 같지만, 저에게는 한 줄기입니다.<br>걷고, 찍고, 쓰고, 이야기합니다.</p>
+  </section>
+
+  <!-- 3. AI컨설턴트 -->
+  <section class="rise mark">
+    <div class="label">AI 컨설턴트</div>
+    <h2>소상공인과 소기업의<br>AI 전환을 돕습니다.</h2>
+    <div class="items">
+      <div class="item">
+        <h3>방향 설계 (AX)</h3>
+        <p>어떤 도구를 쓸지 이전에, 일하는 방식을 어떻게 바꿀지부터 봅니다.</p>
+      </div>
+      <div class="item">
+        <h3>AI 기반 디지털 마케팅</h3>
+        <p>알리는 일을 AI로 다시 설계합니다. 사람은 줄지 않고, 손이 줄어듭니다.</p>
+      </div>
+      <div class="item">
+        <h3>바이브코딩 개발</h3>
+        <p>필요한 것을 말씀해 주시면, AI로 함께 만들어갑니다.</p>
+      </div>
+    </div>
+    <p class="punch">저는 개발자가 아닙니다.<br>그래서 무엇을 만들지보다,<br>무엇이 필요한지를 먼저 봅니다.</p>
+  </section>
+
+  <!-- 4. 쓰는 사람 -->
+  <section class="rise">
+    <div class="label">쓰는 사람</div>
+    <h2>걷지 않으면 쓸 것이 없습니다.</h2>
+    <div class="items">
+      <div class="item">
+        <h3>유튜브 @혼자걷다보면</h3>
+        <p>혼자 걸은 길을 기록합니다.</p>
+      </div>
+      <div class="item">
+        <h3>브런치 · 투빈대디</h3>
+        <!-- ★ 수필집 출간 후 이 줄을 고치세요 -->
+        <p>120여 편의 글이 쌓였습니다. 지금은 이 글들을 묶어 수필집을 준비하고 있습니다.</p>
+      </div>
+    </div>
+    <p class="quiet" style="margin-top:2em">걷지 않으면 쓸 것이 없고,<br>쓰지 않으면 걸은 것이 남지 않습니다.</p>
+  </section>
+
+  <!-- 5. 믿을 만한 근거 -->
+  <section class="rise">
+    <div class="label">근거</div>
+    <h2>지나온 자리들.</h2>
+    <ul class="facts">
+      <li class="hi">2025 서울 인플루언서 100인</li>
+      <li>길해설가 1급</li>
+      <li>서울시 · 기업 · 공공기관 강의</li>
+      <li>전 구로구청 청년일자리 멘토</li>
+      <li>전 서울시 소상공인 온라인홍보마케터</li>
+    </ul>
+  </section>
+
+  <!-- 6. 그전엔 -->
+  <section class="rise">
+    <div class="label">그전엔</div>
+    <h2>직장인 30년.</h2>
+    <p class="dim">큰 기업에서 15년, 작은 기업을 경영하며 15년.</p>
+    <p class="punch">작은 회사를 직접 경영해 봤습니다.<br>그래서 작은 회사의 사정을 압니다.</p>
+    <p class="quiet">그 30년이 없었다면 지금의 선택도 없었을 겁니다.<br>다만 저에게 중요한 것은 지금입니다.</p>
+  </section>
+
+  <!-- 7. 맺음 -->
+  <footer class="rise">
+    <div class="nm">한덕환</div>
+    <div class="row"><a href="mailto:hanmokhae@gmail.com">hanmokhae@gmail.com</a></div>
+    <div class="row">
+      <a href="https://youtube.com/@혼자걷다보면" target="_blank" rel="noopener">유튜브 @혼자걷다보면</a>
+      &nbsp;·&nbsp;
+      <a href="https://brunch.co.kr/@2beendaddy" target="_blank" rel="noopener">브런치 투빈대디</a>
+    </div>
+    <div class="row" id="tel"><a href="tel:010-3280-4309">010-3280-4309</a></div>
+    <div class="ver">v1.0 · 2026.08</div>
+  </footer>
+
+</div>
+</main>
+
+<script>
+(function(){
+  const q = new URLSearchParams(location.search);
+
+  /* 첫 화면 고르기 : ?v=biz 이면 biz, 그 외에는 모두 life */
+  const isBiz = q.get('v') === 'biz';
+  const life = document.getElementById('hero-life');
+  const biz  = document.getElementById('hero-biz');
+  const hero = isBiz ? biz : life;
+  (isBiz ? life : biz).remove();
+  hero.style.display = '';
+
+  /* 첫 화면 사진 */
+  const heroSrc = isBiz ? PHOTOS.heroBiz : PHOTOS.heroLife;
+  if (heroSrc) hero.style.backgroundImage = `url("${heroSrc}")`;
+  else hero.classList.add('is-placeholder');
+
+  /* 프로필 사진 */
+  const slot = document.getElementById('profile-slot');
+  if (PHOTOS.profile) {
+    const img = document.createElement('img');
+    img.src = PHOTOS.profile; img.alt = '한덕환 프로필'; img.className = 'photo';
+    slot.replaceWith(img);
+  } else {
+    const ph = document.createElement('div');
+    ph.className = 'photo-ph'; ph.textContent = '프로필 사진 자리';
+    slot.replaceWith(ph);
+  }
+
+  /* 전화번호 : ?tel=1 일 때만 */
+  if (q.get('tel') === '1') document.getElementById('tel').classList.add('on');
+
+  /* 스크롤 등장 */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es)=>{
+      es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+    }, {threshold:.12});
+    document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+  } else {
+    document.querySelectorAll('.rise').forEach(el=>el.classList.add('in'));
+  }
+})();
+</script>
+</body>
+</html>
