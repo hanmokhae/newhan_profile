@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v1.3
+  버전: v1.4
   업데이트: 2026-08-23
-  변경사항: 사진 로딩 속도 개선(preload 적용)
+  변경사항: 사진 파일명 png로 통일, PHOTOS 칸 미리 채움
 -->
 <html lang="ko">
 <head>
@@ -27,9 +27,9 @@
    비워두면 임시 배경(초록 그러데이션)이 나옵니다.
    ═══════════════════════════════════════════════════════════ */
 const PHOTOS = {
-  heroLife : "walkalone_back_2k.png",   // life 첫 화면 배경 — 걷는 뒷모습 (가로로 긴 사진 권장)
-  heroBiz  : "forest.png",   // biz  첫 화면 배경 — 탁 트인 능선 등 (가로로 긴 사진 권장)
-  profile  : "profile.png"    // '지금 하는 일' 섹션 — 프로필 사진 (정사각형 권장)
+  heroLife : "walkalone_back_2k.png",   // life 첫 화면 배경 — 걷는 뒷모습
+  heroBiz  : "forest.png",              // biz  첫 화면 배경 — 숲/능선
+  profile  : "profile.png"              // '지금 하는 일' 섹션 — 프로필 사진
 };
 /* ▲▲▲ 여기까지 ▲▲▲ */
 
@@ -380,7 +380,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
       <a href="https://brunch.co.kr/@2beendaddy" target="_blank" rel="noopener">브런치 투빈대디</a>
     </div>
     <div class="row" id="tel"><a href="tel:010-3280-4309">010-3280-4309</a></div>
-    <div class="ver">v1.3 · 2026.08</div>
+    <div class="ver">v1.4 · 2026.08</div>
   </footer>
 
 </div>
