@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v1.2
+  버전: v1.3
   업데이트: 2026-08-23
-  변경사항: 문구 수정(소소하지만, 여러 일을 합니다)
+  변경사항: 사진 로딩 속도 개선(preload 적용)
 -->
 <html lang="ko">
 <head>
@@ -32,6 +32,19 @@ const PHOTOS = {
   profile  : ""    // '지금 하는 일' 섹션 — 프로필 사진 (정사각형 권장)
 };
 /* ▲▲▲ 여기까지 ▲▲▲ */
+
+/* 첫 화면 배경을 페이지 읽는 즉시 내려받기 시작 (빨리 뜨게 하는 장치) */
+(function(){
+  try{
+    var isBiz = new URLSearchParams(location.search).get('v') === 'biz';
+    var src = isBiz ? PHOTOS.heroBiz : PHOTOS.heroLife;
+    if(src){
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.href = src; l.fetchPriority = 'high';
+      document.head.appendChild(l);
+    }
+  }catch(e){}
+})();
 </script>
 
 <style>
@@ -367,7 +380,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
       <a href="https://brunch.co.kr/@2beendaddy" target="_blank" rel="noopener">브런치 투빈대디</a>
     </div>
     <div class="row" id="tel"><a href="tel:010-3280-4309">010-3280-4309</a></div>
-    <div class="ver">v1.2 · 2026.08</div>
+    <div class="ver">v1.3 · 2026.08</div>
   </footer>
 
 </div>
@@ -395,6 +408,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
   if (PHOTOS.profile) {
     const img = document.createElement('img');
     img.src = PHOTOS.profile; img.alt = '한덕환 프로필'; img.className = 'photo';
+    img.loading = 'lazy'; img.decoding = 'async';
     slot.replaceWith(img);
   } else {
     const ph = document.createElement('div');
