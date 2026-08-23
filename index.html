@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v1.0
-  업데이트: 2026-08-21
-  변경사항: 최초 제작 (사진 미삽입 상태)
+  버전: v1.2
+  업데이트: 2026-08-23
+  변경사항: 문구 수정(소소하지만, 여러 일을 합니다)
 -->
 <html lang="ko">
 <head>
@@ -27,9 +27,9 @@
    비워두면 임시 배경(초록 그러데이션)이 나옵니다.
    ═══════════════════════════════════════════════════════════ */
 const PHOTOS = {
-  heroLife : "walkalone_back_2k.png",   // life 첫 화면 배경 — 걷는 뒷모습 (가로로 긴 사진 권장)
-  heroBiz  : "forest.png",   // biz  첫 화면 배경 — 탁 트인 능선 등 (가로로 긴 사진 권장)
-  profile  : "my-photo-bnw.png"    // '지금 하는 일' 섹션 — 프로필 사진 (정사각형 권장)
+  heroLife : "",   // life 첫 화면 배경 — 걷는 뒷모습 (가로로 긴 사진 권장)
+  heroBiz  : "",   // biz  첫 화면 배경 — 탁 트인 능선 등 (가로로 긴 사진 권장)
+  profile  : ""    // '지금 하는 일' 섹션 — 프로필 사진 (정사각형 권장)
 };
 /* ▲▲▲ 여기까지 ▲▲▲ */
 </script>
@@ -58,7 +58,7 @@ body{
   color:var(--ink);
   font-family:var(--f-body);
   font-size:17px;
-  line-height:1.95;
+  line-height:1.55;
   -webkit-font-smoothing:antialiased;
   word-break:keep-all;
   overflow-wrap:break-word;
@@ -97,16 +97,16 @@ body{
 }
 .hero p.lead{
   font-size:clamp(1rem,2.6vw,1.22rem);
-  line-height:1.85;
+  line-height:1.55;
   color:rgba(255,255,255,.9);
-  margin-bottom:2.4em;
+  margin-bottom:1.2em;
   max-width:30ch;
 }
 .hero .axes{
   font-size:clamp(.82rem,2.2vw,.95rem);
   color:var(--marker);
   letter-spacing:.02em;
-  margin-bottom:1.5em;
+  margin-bottom:.8em;
 }
 .sig{border-top:1px solid rgba(255,255,255,.22);padding-top:1.15em}
 .sig .nm{
@@ -131,7 +131,7 @@ body{
 main{
   max-width:calc(var(--col) + var(--rail) + 24px);
   margin:0 auto;
-  padding:clamp(64px,11vw,124px) 24px clamp(56px,9vw,96px);
+  padding:clamp(32px,6vw,64px) 24px clamp(28px,5vw,48px);
 }
 .trail{position:relative;padding-left:var(--rail)}
 .trail::before{
@@ -139,7 +139,7 @@ main{
   width:1px;background:var(--line);
 }
 
-section{position:relative;padding-bottom:clamp(56px,9vw,92px)}
+section{position:relative;padding-bottom:clamp(28px,5vw,46px)}
 section::before{
   content:"";position:absolute;left:calc(-1 * var(--rail) + 1px);top:11px;
   width:9px;height:9px;border-radius:50%;
@@ -150,37 +150,37 @@ section.mark::before{background:var(--marker);border-color:var(--marker)}
 .label{
   font-size:.72rem;font-weight:600;
   letter-spacing:.22em;color:var(--marker);
-  margin-bottom:1.5em;
+  margin-bottom:.8em;
 }
 h2{
   font-family:var(--f-disp);font-weight:700;
   font-size:clamp(1.45rem,4.4vw,2.05rem);
-  line-height:1.5;letter-spacing:-.01em;
-  margin-bottom:1em;
+  line-height:1.4;letter-spacing:-.01em;
+  margin-bottom:.6em;
 }
-p{margin-bottom:1.1em;color:#22342B}
+p{margin-bottom:.7em;color:#22342B}
 p:last-child{margin-bottom:0}
 .dim{color:var(--moss)}
-.quiet{font-family:var(--f-disp);font-size:1.06em;line-height:1.9;color:var(--moss)}
+.quiet{font-family:var(--f-disp);font-size:1.06em;line-height:1.6;color:var(--moss)}
 
 /* 항목 */
-.items{margin:2em 0 0}
-.item{padding:1.35em 0;border-top:1px solid var(--line)}
+.items{margin:1em 0 0}
+.item{padding:.75em 0;border-top:1px solid var(--line)}
 .item:last-child{border-bottom:1px solid var(--line)}
 .item h3{
   font-size:1.02rem;font-weight:600;
-  margin-bottom:.3em;letter-spacing:-.01em;
+  margin-bottom:.2em;letter-spacing:-.01em;
 }
-.item p{font-size:.96rem;color:var(--moss);margin:0;line-height:1.8}
+.item p{font-size:.96rem;color:var(--moss);margin:0;line-height:1.5}
 
 /* 이력 목록 */
-.facts{list-style:none;margin-top:1.6em}
+.facts{list-style:none;margin-top:.8em}
 .facts li{
-  padding:.62em 0 .62em 1.1em;position:relative;
-  font-size:.97rem;color:#22342B;line-height:1.7;
+  padding:.35em 0 .35em 1.1em;position:relative;
+  font-size:.97rem;color:#22342B;line-height:1.5;
 }
 .facts li::before{
-  content:"";position:absolute;left:0;top:1.18em;
+  content:"";position:absolute;left:0;top:.9em;
   width:4px;height:1px;background:var(--sage);
 }
 .facts li.hi{color:var(--ink);font-weight:600}
@@ -190,11 +190,11 @@ p:last-child{margin-bottom:0}
 .photo{
   width:100%;aspect-ratio:1/1;max-width:230px;
   border-radius:2px;object-fit:cover;display:block;
-  margin-bottom:2.2em;
+  margin-bottom:1.1em;
 }
 .photo-ph{
   width:100%;aspect-ratio:1/1;max-width:230px;
-  margin-bottom:2.2em;border:1px dashed var(--sage);
+  margin-bottom:1.1em;border:1px dashed var(--sage);
   display:flex;align-items:center;justify-content:center;
   font-size:.78rem;color:var(--sage);letter-spacing:.06em;
   background:rgba(140,162,146,.07);
@@ -204,21 +204,21 @@ p:last-child{margin-bottom:0}
 .punch{
   font-family:var(--f-disp);font-weight:700;
   font-size:clamp(1.08rem,3.2vw,1.28rem);
-  line-height:1.72;color:var(--ink);
+  line-height:1.5;color:var(--ink);
   border-left:2px solid var(--marker);
-  padding-left:1.05em;margin:1.8em 0 1.3em;
+  padding-left:1.05em;margin:.9em 0 .65em;
 }
 
 /* 맺음 */
 footer{
   border-top:1px solid var(--line);
-  padding-top:2.4em;margin-top:.5em;
+  padding-top:1.2em;margin-top:.5em;
 }
-footer .nm{font-family:var(--f-disp);font-weight:700;font-size:1.2rem;margin-bottom:.9em}
+footer .nm{font-family:var(--f-disp);font-weight:700;font-size:1.2rem;margin-bottom:.5em}
 footer a{color:var(--moss);text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{color:var(--marker);border-color:var(--marker)}
-footer .row{font-size:.95rem;color:var(--moss);margin-bottom:.5em}
-footer .ver{font-size:.72rem;color:var(--sage);margin-top:1.6em;letter-spacing:.03em}
+footer .row{font-size:.95rem;color:var(--moss);margin-bottom:.3em}
+footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.03em}
 #tel{display:none}
 #tel.on{display:block}
 
@@ -274,7 +274,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:1.6em;letter-spacing:.
   <section class="rise">
     <div class="label">지금</div>
     <div id="profile-slot"></div>
-    <h2>네 가지 일을 합니다.</h2>
+    <h2>소소하지만, 여러 일을 합니다.</h2>
     <div class="items">
       <div class="item">
         <h3>유튜브작가</h3>
@@ -293,7 +293,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:1.6em;letter-spacing:.
         <p>길을 안내하고, 배운 것을 나눕니다.</p>
       </div>
     </div>
-    <p class="quiet" style="margin-top:2em">하나씩 보면 다른 일 같지만, 저에게는 한 줄기입니다.<br>걷고, 찍고, 쓰고, 이야기합니다.</p>
+    <p class="quiet" style="margin-top:1em">하나씩 보면 다른 일 같지만, 저에게는 한 줄기입니다.<br>걷고, 찍고, 쓰고, 이야기합니다.</p>
   </section>
 
   <!-- 3. AI컨설턴트 -->
@@ -332,7 +332,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:1.6em;letter-spacing:.
         <p>120여 편의 글이 쌓였습니다. 지금은 이 글들을 묶어 수필집을 준비하고 있습니다.</p>
       </div>
     </div>
-    <p class="quiet" style="margin-top:2em">걷지 않으면 쓸 것이 없고,<br>쓰지 않으면 걸은 것이 남지 않습니다.</p>
+    <p class="quiet" style="margin-top:1em">걷지 않으면 쓸 것이 없고,<br>쓰지 않으면 걸은 것이 남지 않습니다.</p>
   </section>
 
   <!-- 5. 믿을 만한 근거 -->
@@ -367,7 +367,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:1.6em;letter-spacing:.
       <a href="https://brunch.co.kr/@2beendaddy" target="_blank" rel="noopener">브런치 투빈대디</a>
     </div>
     <div class="row" id="tel"><a href="tel:010-3280-4309">010-3280-4309</a></div>
-    <div class="ver">v1.0 · 2026.08</div>
+    <div class="ver">v1.2 · 2026.08</div>
   </footer>
 
 </div>
