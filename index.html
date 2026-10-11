@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v1.4
-  업데이트: 2026-08-23
-  변경사항: 사진 파일명 png로 통일, PHOTOS 칸 미리 채움
+  버전: v1.6
+  업데이트: 2026-10-11
+  변경사항(v1.6): 이메일을 누르면 주소가 복사됨 (전화·유튜브·브런치는 기존 링크 유지)
+  변경사항(v1.5):
+   · 유튜브작가(?v=life) / AI컨설턴트(?v=biz) 명함 완전 분리 — 문구는 그대로, 섹션 순서만 다르게
+   · 명함별 얼굴 사진 분리 (AI컨설턴트 = 강연 사진 흑백)
+   · 섹션 사이 숲 사진 띠 추가 (유튜브작가 2장, AI컨설턴트 1장)
+   · 명함 관리 화면 추가 (?mode=maker) — 미리보기 · 주소 · QR · 카톡 문구
 -->
 <html lang="ko">
 <head>
@@ -23,21 +28,34 @@
 <script>
 /* ═══════════════════════════════════════════════════════════
    ▼▼▼ 사진 넣는 곳 — 여기만 고치시면 됩니다 ▼▼▼
-   따옴표 "" 안에 사진 주소를 넣으세요.
+   따옴표 "" 안에 사진 파일 이름을 넣으세요.
    비워두면 임시 배경(초록 그러데이션)이 나옵니다.
    ═══════════════════════════════════════════════════════════ */
 const PHOTOS = {
-  heroLife : "walkalone_back_2k.png",   // life 첫 화면 배경 — 걷는 뒷모습
-  heroBiz  : "forest.png",              // biz  첫 화면 배경 — 숲/능선
-  profile  : "my-photo-bnw.png"              // '지금 하는 일' 섹션 — 프로필 사진
+  heroLife    : "walkalone_back_2k.png",  // 유튜브작가 첫 화면 배경 — 걷는 뒷모습
+  heroBiz     : "forest.png",             // AI컨설턴트 첫 화면 배경 — 메타세쿼이아 길
+  profileLife : "my-photo-bnw.png",       // 유튜브작가 얼굴 사진
+  profileBiz  : "profile-biz-bnw.jpg",    // AI컨설턴트 얼굴 사진 (강연, 흑백)
+  bandNamsan  : "band-namsan.jpg",        // 숲 사진 띠 — 단풍나무 길
+  bandMokpo   : "band-mokpo.jpg",         // 숲 사진 띠 — 나무 사이 다리·바다
+  bandHongneung: "band-hongneung.jpg"     // 숲 사진 띠 — 굵은 나무 두 그루
+};
+
+/* ▼ 명함별 섹션 순서 — 이름을 위아래로 옮기면 순서가 바뀝니다 ▼
+   write=쓰는 사람 · now=지금 하는 일 · proof=근거 · ai=AI 컨설턴트
+   before=그전엔 · contact=연락처 · band:사진이름=숲 사진 띠        */
+const ORDER = {
+  life: ["write", "band:bandNamsan", "now", "proof", "ai", "before", "band:bandMokpo", "contact"],
+  biz : ["ai", "before", "proof", "band:bandHongneung", "now", "write", "contact"]
 };
 /* ▲▲▲ 여기까지 ▲▲▲ */
 
 /* 첫 화면 배경을 페이지 읽는 즉시 내려받기 시작 (빨리 뜨게 하는 장치) */
 (function(){
   try{
-    var isBiz = new URLSearchParams(location.search).get('v') === 'biz';
-    var src = isBiz ? PHOTOS.heroBiz : PHOTOS.heroLife;
+    var q = new URLSearchParams(location.search);
+    if (q.get('mode') === 'maker') return;
+    var src = q.get('v') === 'biz' ? PHOTOS.heroBiz : PHOTOS.heroLife;
     if(src){
       var l = document.createElement('link');
       l.rel = 'preload'; l.as = 'image'; l.href = src; l.fetchPriority = 'high';
@@ -199,7 +217,7 @@ p:last-child{margin-bottom:0}
 .facts li.hi{color:var(--ink);font-weight:600}
 .facts li.hi::before{background:var(--marker);width:7px}
 
-/* 사진 */
+/* 얼굴 사진 */
 .photo{
   width:100%;aspect-ratio:1/1;max-width:230px;
   border-radius:2px;object-fit:cover;display:block;
@@ -211,6 +229,18 @@ p:last-child{margin-bottom:0}
   display:flex;align-items:center;justify-content:center;
   font-size:.78rem;color:var(--sage);letter-spacing:.06em;
   background:rgba(140,162,146,.07);
+}
+
+/* 숲 사진 띠 — 섹션 사이 쉼표 */
+.band{
+  position:relative;
+  margin:0 0 clamp(28px,5vw,46px);
+}
+.band img{
+  display:block;width:100%;
+  aspect-ratio:12/5;object-fit:cover;
+  border-radius:2px;
+  filter:saturate(.88);
 }
 
 /* 강조 문장 */
@@ -231,6 +261,18 @@ footer .nm{font-family:var(--f-disp);font-weight:700;font-size:1.2rem;margin-bot
 footer a{color:var(--moss);text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{color:var(--marker);border-color:var(--marker)}
 footer .row{font-size:.95rem;color:var(--moss);margin-bottom:.3em}
+/* 이메일 : 누르면 주소가 복사됨 (링크와 같은 모양) */
+.copy-mail{
+  font:inherit;color:var(--moss);background:none;border:0;
+  border-bottom:1px solid var(--line);border-radius:0;
+  padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.copy-mail:hover{color:var(--marker);border-color:var(--marker)}
+.copy-ok{
+  font-size:.8rem;color:var(--marker);margin-left:.7em;
+  opacity:0;transition:opacity .25s ease;
+}
+.copy-ok.on{opacity:1}
 footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.03em}
 #tel{display:none}
 #tel.on{display:block}
@@ -249,11 +291,80 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
   .rise{opacity:1;transform:none;transition:none}
 }
 :focus-visible{outline:2px solid var(--marker);outline-offset:3px}
+
+/* ═══════════ 명함 관리 화면 (?mode=maker) ═══════════ */
+#maker{display:none}
+body.is-maker #maker{display:block}
+body.is-maker > header, body.is-maker > main{display:none}
+
+.mk{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px}
+.mk-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.mk-head h1{font-family:var(--f-disp);font-size:clamp(1.3rem,3.6vw,1.7rem);font-weight:700}
+.mk-head span{font-size:.78rem;color:var(--sage);letter-spacing:.04em}
+
+.mk-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.mk-left{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.mk-right{flex:0 1 400px;min-width:0;margin:0 auto}
+
+.mk-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px}
+.mk-card h2{font-family:var(--f-body);font-size:.76rem;font-weight:600;letter-spacing:.16em;
+  color:var(--marker);margin-bottom:10px}
+
+.mk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mk-row:last-child{margin-bottom:0}
+.mk-row > .k{flex:0 0 76px;font-size:.88rem;color:var(--moss);font-weight:600}
+
+.seg{display:inline-flex;border:1px solid var(--moss);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:.9rem;border:0;background:transparent;color:var(--moss);
+  padding:.45em 1.05em;cursor:pointer;min-height:38px}
+.seg button + button{border-left:1px solid var(--moss)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);border-radius:999px;padding:.4em .95em;cursor:pointer;min-height:36px}
+.chips button.on{border-color:var(--marker);background:#F6EEDD}
+.chips button i{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:50%;
+  margin-right:6px;vertical-align:1px}
+
+.mk input[type=text]{font:inherit;font-size:.95rem;flex:1 1 160px;min-width:0;
+  border:1px solid var(--line);border-radius:4px;padding:.5em .7em;background:var(--paper);color:var(--ink)}
+.mk input[type=text]:focus{outline:2px solid var(--marker);outline-offset:1px}
+
+.mk-out{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.mk-qr{flex:0 0 auto;width:min(220px,100%)}
+.mk-qr canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
+.mk-txt{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px}
+
+.mk-url{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;word-break:break-all;
+  background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:.55em .7em}
+.mk-url a{color:var(--ink)}
+.mk-msg{font-size:.9rem;white-space:pre-wrap;line-height:1.55;background:#FEE500;color:#191600;
+  border-radius:10px;padding:.75em .9em}
+.mk-msg-label{font-size:.78rem;color:var(--moss);font-weight:600}
+
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:.86rem;font-weight:600;border:1px solid var(--ink);border-radius:4px;
+  background:var(--ink);color:var(--white);padding:.5em .9em;cursor:pointer;min-height:38px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.done{background:var(--moss);border-color:var(--moss);color:var(--white)}
+
+.phone{border:10px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--ink);
+  width:100%;max-width:390px;margin:0 auto;aspect-ratio:390/760}
+.phone iframe{display:block;width:100%;height:100%;border:0;background:var(--paper)}
+.mk-right .cap{text-align:center;font-size:.78rem;color:var(--sage);margin-top:8px}
+.mk-note{font-size:.78rem;color:var(--sage);line-height:1.6}
+
+@media (max-width:560px){
+  .mk-row > .k{flex-basis:100%}
+  .mk-qr{width:100%;max-width:260px;margin:0 auto}
+}
 </style>
 </head>
 <body>
 
-<!-- ══ 첫 화면 : life (교육 수강생용) ══ -->
+<!-- ══ 첫 화면 : life (유튜브작가) ══ -->
 <header class="hero" id="hero-life">
   <div class="hero-inner">
     <h1>이제는,<br>좋아하는 일만 하는 사람</h1>
@@ -266,7 +377,7 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
   <div class="scroll-cue"></div>
 </header>
 
-<!-- ══ 첫 화면 : biz (컨설팅 고객용) ══ -->
+<!-- ══ 첫 화면 : biz (AI컨설턴트) ══ -->
 <header class="hero" id="hero-biz" style="display:none">
   <div class="hero-inner">
     <h1>저도 개발자가 아닙니다.<br>그런데 필요한 시스템은<br>직접 만듭니다.</h1>
@@ -281,12 +392,11 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
 </header>
 
 <main>
-<div class="trail">
+<div class="trail" id="trail">
 
-  <!-- 2. 지금 하는 일 -->
-  <section class="rise">
+  <!-- 지금 하는 일 -->
+  <section class="rise" data-k="now">
     <div class="label">지금</div>
-    <div id="profile-slot"></div>
     <h2>소소하지만, 여러 일을 합니다.</h2>
     <div class="items">
       <div class="item">
@@ -309,8 +419,8 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
     <p class="quiet" style="margin-top:1em">하나씩 보면 다른 일 같지만, 저에게는 한 줄기입니다.<br>걷고, 찍고, 쓰고, 이야기합니다.</p>
   </section>
 
-  <!-- 3. AI컨설턴트 -->
-  <section class="rise mark">
+  <!-- AI컨설턴트 -->
+  <section class="rise mark" data-k="ai">
     <div class="label">AI 컨설턴트</div>
     <h2>소상공인과 소기업의<br>AI 전환을 돕습니다.</h2>
     <div class="items">
@@ -330,8 +440,8 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
     <p class="punch">저는 개발자가 아닙니다.<br>그래서 무엇을 만들지보다,<br>무엇이 필요한지를 먼저 봅니다.</p>
   </section>
 
-  <!-- 4. 쓰는 사람 -->
-  <section class="rise">
+  <!-- 쓰는 사람 -->
+  <section class="rise" data-k="write">
     <div class="label">쓰는 사람</div>
     <h2>걷지 않으면 쓸 것이 없습니다.</h2>
     <div class="items">
@@ -348,8 +458,8 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
     <p class="quiet" style="margin-top:1em">걷지 않으면 쓸 것이 없고,<br>쓰지 않으면 걸은 것이 남지 않습니다.</p>
   </section>
 
-  <!-- 5. 믿을 만한 근거 -->
-  <section class="rise">
+  <!-- 믿을 만한 근거 -->
+  <section class="rise" data-k="proof">
     <div class="label">근거</div>
     <h2>지나온 자리들.</h2>
     <ul class="facts">
@@ -361,8 +471,8 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
     </ul>
   </section>
 
-  <!-- 6. 그전엔 -->
-  <section class="rise">
+  <!-- 그전엔 -->
+  <section class="rise" data-k="before">
     <div class="label">그전엔</div>
     <h2>직장인 30년.</h2>
     <p class="dim">큰 기업에서 15년, 작은 기업을 경영하며 15년.</p>
@@ -370,28 +480,109 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
     <p class="quiet">그 30년이 없었다면 지금의 선택도 없었을 겁니다.<br>다만 저에게 중요한 것은 지금입니다.</p>
   </section>
 
-  <!-- 7. 맺음 -->
-  <footer class="rise">
+  <!-- 맺음 (연락처) -->
+  <footer class="rise" data-k="contact">
     <div class="nm">한덕환</div>
-    <div class="row"><a href="mailto:hanmokhae@gmail.com">hanmokhae@gmail.com</a></div>
+    <div class="row">
+      <button type="button" class="copy-mail" id="copy-mail" data-mail="hanmokhae@gmail.com" aria-label="이메일 주소 복사: hanmokhae@gmail.com">hanmokhae@gmail.com</button>
+      <span class="copy-ok" id="copy-ok" role="status" aria-live="polite"></span>
+    </div>
     <div class="row">
       <a href="https://youtube.com/@혼자걷다보면" target="_blank" rel="noopener">유튜브 @혼자걷다보면</a>
       &nbsp;·&nbsp;
       <a href="https://brunch.co.kr/@2beendaddy" target="_blank" rel="noopener">브런치 투빈대디</a>
     </div>
     <div class="row" id="tel"><a href="tel:010-3280-4309">010-3280-4309</a></div>
-    <div class="ver">v1.4 · 2026.08</div>
+    <div class="ver">v1.6 · 2026.10</div>
   </footer>
 
 </div>
 </main>
 
+<!-- ══ 명함 관리 화면 (?mode=maker) — 나만 쓰는 화면 ══ -->
+<div id="maker">
+  <div class="mk">
+    <div class="mk-head">
+      <h1>명함 관리</h1>
+      <span>고르면 아래가 바로 바뀝니다</span>
+    </div>
+
+    <div class="mk-grid">
+      <div class="mk-left">
+
+        <div class="mk-card">
+          <h2>1 · 고르기</h2>
+          <div class="mk-row">
+            <span class="k">빠른 선택</span>
+            <div class="chips" id="mk-presets"></div>
+          </div>
+          <div class="mk-row">
+            <span class="k">명함</span>
+            <div class="seg" id="mk-v">
+              <button type="button" data-val="life">유튜브작가</button>
+              <button type="button" data-val="biz">AI컨설턴트</button>
+            </div>
+          </div>
+          <div class="mk-row">
+            <span class="k">전화번호</span>
+            <div class="seg" id="mk-tel">
+              <button type="button" data-val="1">보이기</button>
+              <button type="button" data-val="0">숨기기</button>
+            </div>
+          </div>
+          <div class="mk-row">
+            <span class="k">QR 이름</span>
+            <input type="text" id="mk-label" maxlength="12" placeholder="예: 강의">
+          </div>
+        </div>
+
+        <div class="mk-card">
+          <h2>2 · 결과</h2>
+          <div class="mk-out">
+            <div class="mk-qr">
+              <canvas id="mk-canvas" width="900" height="1120" aria-label="QR 코드"></canvas>
+            </div>
+            <div class="mk-txt">
+              <div>
+                <div class="mk-msg-label">명함 주소</div>
+                <div class="mk-url"><a id="mk-url" href="#" target="_blank" rel="noopener"></a></div>
+              </div>
+              <div>
+                <div class="mk-msg-label">카톡에 붙여넣을 문구</div>
+                <div class="mk-msg" id="mk-msg"></div>
+              </div>
+              <div class="btns">
+                <button type="button" class="btn" id="mk-copy-msg">카톡 문구 복사</button>
+                <button type="button" class="btn ghost" id="mk-copy-url">주소만 복사</button>
+                <button type="button" class="btn ghost" id="mk-save">QR 이미지 저장</button>
+              </div>
+              <p class="mk-note">카톡으로 보낼 때: QR 이미지를 먼저 보내고, 이어서 카톡 문구를 붙여넣으세요. 이미지 속 주소는 누를 수 없지만, 문구 속 주소는 누르면 바로 열립니다.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mk-right">
+        <div class="phone"><iframe id="mk-frame" title="명함 미리보기" loading="lazy"></iframe></div>
+        <div class="cap">상대방이 보게 될 화면</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   const q = new URLSearchParams(location.search);
 
-  /* 첫 화면 고르기 : ?v=biz 이면 biz, 그 외에는 모두 life */
+  /* ─────────── 명함 관리 화면 ─────────── */
+  if (q.get('mode') === 'maker') { startMaker(); return; }
+
+  /* ─────────── 명함 화면 ─────────── */
   const isBiz = q.get('v') === 'biz';
+  const kind  = isBiz ? 'biz' : 'life';
+
+  /* 첫 화면 고르기 : ?v=biz 이면 AI컨설턴트, 그 외에는 모두 유튜브작가 */
   const life = document.getElementById('hero-life');
   const biz  = document.getElementById('hero-biz');
   const hero = isBiz ? biz : life;
@@ -403,30 +594,205 @@ footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.0
   if (heroSrc) hero.style.backgroundImage = `url("${heroSrc}")`;
   else hero.classList.add('is-placeholder');
 
-  /* 프로필 사진 */
-  const slot = document.getElementById('profile-slot');
-  if (PHOTOS.profile) {
-    const img = document.createElement('img');
-    img.src = PHOTOS.profile; img.alt = '한덕환 프로필'; img.className = 'photo';
-    img.loading = 'lazy'; img.decoding = 'async';
-    slot.replaceWith(img);
+  /* 섹션 순서 바꾸기 + 숲 사진 띠 끼우기 */
+  const trail = document.getElementById('trail');
+  const pool = {};
+  trail.querySelectorAll('[data-k]').forEach(el => { pool[el.dataset.k] = el; el.remove(); });
+  ORDER[kind].forEach(key => {
+    if (key.startsWith('band:')) {
+      const src = PHOTOS[key.slice(5)];
+      if (!src) return;
+      const fig = document.createElement('figure');
+      fig.className = 'band rise';
+      const img = document.createElement('img');
+      img.src = src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      fig.appendChild(img);
+      trail.appendChild(fig);
+    } else if (pool[key]) {
+      trail.appendChild(pool[key]);
+    }
+  });
+
+  /* 얼굴 사진 : 첫 번째 섹션의 제목 위에 */
+  const first = trail.querySelector('section');
+  const profileSrc = isBiz ? PHOTOS.profileBiz : PHOTOS.profileLife;
+  let pic;
+  if (profileSrc) {
+    pic = document.createElement('img');
+    pic.src = profileSrc; pic.alt = '한덕환 프로필'; pic.className = 'photo';
+    pic.decoding = 'async';
   } else {
-    const ph = document.createElement('div');
-    ph.className = 'photo-ph'; ph.textContent = '프로필 사진 자리';
-    slot.replaceWith(ph);
+    pic = document.createElement('div');
+    pic.className = 'photo-ph'; pic.textContent = '프로필 사진 자리';
   }
+  if (first) first.querySelector('.label').after(pic);
+
+  /* 이메일 : 누르면 주소 복사 */
+  (function(){
+    const btn = document.getElementById('copy-mail');
+    const ok  = document.getElementById('copy-ok');
+    if (!btn) return;
+    let timer;
+    const done = () => {
+      ok.textContent = '복사되었습니다 ✓'; ok.classList.add('on');
+      clearTimeout(timer);
+      timer = setTimeout(() => ok.classList.remove('on'), 1800);
+    };
+    const fallback = (text) => {
+      const t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly','');
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+      let good = false;
+      try { good = document.execCommand('copy'); } catch(e) {}
+      t.remove();
+      if (good) done();
+    };
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.mail;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => fallback(text));
+      } else fallback(text);
+    });
+  })();
 
   /* 전화번호 : ?tel=1 일 때만 */
   if (q.get('tel') === '1') document.getElementById('tel').classList.add('on');
 
   /* 스크롤 등장 */
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es)=>{
       es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
     }, {threshold:.12});
     document.querySelectorAll('.rise').forEach(el=>io.observe(el));
   } else {
     document.querySelectorAll('.rise').forEach(el=>el.classList.add('in'));
+  }
+
+  /* ═══════════════════════════════════════
+     명함 관리 화면 동작
+     ═══════════════════════════════════════ */
+  function startMaker(){
+    document.body.classList.add('is-maker');
+    document.title = '명함 관리 | 한덕환';
+    const meta = document.createElement('meta');
+    meta.name = 'robots'; meta.content = 'noindex';
+    document.head.appendChild(meta);
+
+    const SITE = 'https://newhan-profile.vercel.app/';
+    const NAME = { life:'유튜브작가', biz:'AI컨설턴트' };
+    /* QR 3종 — 지금 쓰는 그대로 */
+    const PRESETS = [
+      { id:'gen',  title:'일반용',       v:'life', tel:'0', label:'강의',   color:'#4E6B57' },
+      { id:'lect', title:'강사용',       v:'life', tel:'1', label:'강연',   color:'#24365A' },
+      { id:'ai',   title:'AI컨설턴트용', v:'biz',  tel:'1', label:'컨설팅', color:'#16241D' }
+    ];
+    const state = { v:'life', tel:'0', label:'강의', labelTouched:false };
+
+    const $ = id => document.getElementById(id);
+    const presetBox = $('mk-presets');
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.id = p.id;
+      b.innerHTML = `<i style="background:${p.color}"></i>${p.title}`;
+      b.addEventListener('click', () => {
+        state.v = p.v; state.tel = p.tel; state.label = p.label; state.labelTouched = false;
+        render();
+      });
+      presetBox.appendChild(b);
+    });
+
+    function bindSeg(id, key){
+      $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state[key] = b.dataset.val;
+        if (!state.labelTouched) { const p = match(); state.label = p ? p.label : ''; }
+        render();
+      }));
+    }
+    bindSeg('mk-v','v'); bindSeg('mk-tel','tel');
+
+    $('mk-label').addEventListener('input', e => {
+      state.label = e.target.value; state.labelTouched = true; draw();
+    });
+
+    function match(){ return PRESETS.find(p => p.v === state.v && p.tel === state.tel); }
+    function query(){ return `?v=${state.v}` + (state.tel === '1' ? '&tel=1' : ''); }
+    function url(){ return SITE + query(); }
+    function color(){ const p = match(); return p ? p.color : '#16241D'; }
+    function message(){
+      return `안녕하세요, 한덕환입니다.\n제 명함을 보내드립니다.\n\n▶ ${NAME[state.v]} 한덕환\n${url()}`;
+    }
+
+    let lastFrame = '';
+    function render(){
+      $('mk-v').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === state.v));
+      $('mk-tel').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === state.tel));
+      const p = match();
+      presetBox.querySelectorAll('button').forEach(b => b.classList.toggle('on', !!p && b.dataset.id === p.id));
+      if (document.activeElement !== $('mk-label')) $('mk-label').value = state.label;
+
+      const u = url();
+      $('mk-url').textContent = u.replace('https://','');
+      $('mk-url').href = u;
+      $('mk-msg').textContent = message();
+
+      const src = location.pathname + query();
+      if (src !== lastFrame) { $('mk-frame').src = src; lastFrame = src; }
+      draw();
+    }
+
+    /* QR 그리기 (QR 아래에 이름 + 주소 글자) */
+    function draw(){
+      const c = $('mk-canvas'), x = c.getContext('2d');
+      const W = c.width, H = c.height, col = color();
+      x.fillStyle = '#fff'; x.fillRect(0,0,W,H);
+      if (typeof qrcode !== 'function') {
+        x.fillStyle = '#8CA292'; x.font = '600 36px Pretendard, sans-serif'; x.textAlign = 'center';
+        x.fillText('QR 준비 중…', W/2, 420); return;
+      }
+      const qr = qrcode(0, 'M'); qr.addData(url()); qr.make();
+      const n = qr.getModuleCount(), quiet = 70, size = W - quiet*2, cell = size / n;
+      x.fillStyle = col;
+      for (let r=0; r<n; r++) for (let k=0; k<n; k++)
+        if (qr.isDark(r,k)) x.fillRect(Math.floor(quiet + k*cell), Math.floor(quiet + r*cell), Math.ceil(cell), Math.ceil(cell));
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      if (state.label.trim()) {
+        x.fillStyle = col; x.font = '700 76px "Pretendard Variable", Pretendard, sans-serif';
+        x.fillText(state.label.trim(), W/2, quiet + size + 112);
+      }
+      x.fillStyle = '#4E6B57'; x.font = '500 34px "Pretendard Variable", Pretendard, sans-serif';
+      x.fillText(url().replace('https://',''), W/2, quiet + size + (state.label.trim() ? 172 : 110));
+    }
+
+    function copy(text, btn){
+      const done = () => { const t = btn.textContent; btn.textContent = '복사됨 ✓'; btn.classList.add('done');
+        setTimeout(()=>{ btn.textContent = t; btn.classList.remove('done'); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+      else fallback(text, done);
+    }
+    function fallback(text, done){
+      const t = document.createElement('textarea'); t.value = text; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      t.remove();
+    }
+    $('mk-copy-msg').addEventListener('click', e => copy(message(), e.currentTarget));
+    $('mk-copy-url').addEventListener('click', e => copy(url(), e.currentTarget));
+    $('mk-save').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `qr_${(state.label.trim() || NAME[state.v])}.png`;
+      a.href = $('mk-canvas').toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+
+    render();
+
+    /* QR 만드는 도구 불러오기 (관리 화면에서만) */
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+    s.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+    document.head.appendChild(s);
+    if (document.fonts) document.fonts.ready.then(draw);
   }
 })();
 </script>
