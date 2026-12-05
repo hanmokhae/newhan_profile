@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v1.7
+  버전: v1.8
   업데이트: 2026-12-05
+  변경사항(v1.8): [홈 화면에 추가] 버튼이 사라지던 문제 수정 — 항상 보이고, 이미 추가된 폰에서는 안내만 표시
   변경사항(v1.7):
    · 페이지 맨 아래에 버튼 2개 추가 — [연락처 저장] [홈 화면에 추가]
    · 연락처 저장: 전화번호는 주소에 tel=1 이 있는 명함에서만 함께 저장됨
@@ -584,7 +585,7 @@ body.is-maker > header, body.is-maker > main{display:none}
       <button type="button" class="act" id="btn-home">홈 화면에 추가</button>
     </div>
     <div class="act-msg" id="act-msg" role="status" aria-live="polite"></div>
-    <div class="ver">v1.7 · 2026.12</div>
+    <div class="ver">v1.8 · 2026.12</div>
   </footer>
 
 </div>
@@ -860,10 +861,15 @@ body.is-maker > header, body.is-maker > main{display:none}
     sheetBg.addEventListener('click', e => { if (e.target === sheetBg) closeSheet(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetBg.classList.contains('on')) closeSheet(); });
 
-    if (isStandalone) btnHome.hidden = true;                  // 이미 홈 화면에서 열었다면 버튼 숨김
-    window.addEventListener('appinstalled', () => { say('홈 화면에 추가되었습니다 ✓', 6000); btnHome.hidden = true; });
+    /* 버튼은 언제나 보이게 둡니다. (이미 홈 화면에 추가된 경우에는 누르면 안내만 나옴) */
+    let installed = false;
+    window.addEventListener('appinstalled', () => { installed = true; say('홈 화면에 추가되었습니다 ✓', 6000); });
 
     btnHome.addEventListener('click', async () => {
+      if (isStandalone || installed) {                        // 이미 홈 화면 아이콘으로 열려 있는 경우
+        say('이미 홈 화면에 추가되어 있습니다 ✓ 홈 화면의 "' + CARD_INFO.homeLabel + '" 아이콘으로 열 수 있습니다.', 7000);
+        return;
+      }
       const p = window.__bip;
       if (p) {                                                // 안드로이드 크롬 : 설치창이 바로 뜸
         window.__bip = null;
