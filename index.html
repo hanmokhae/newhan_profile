@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v2.2
+  버전: v2.3
   업데이트: 2026-12-05
+  변경사항(v2.3): 관리 화면 → '명함 보내기' 앱 (주소 /c/maker/) — 명함 고르고 [카톡으로 보내기] 한 번에, 폰에 앱으로 저장 가능
   변경사항(v2.2): 버튼 이름 [홈 화면에 추가] → [앱으로 저장] / QR 아래 글자 강의·강연·컨설팅 → N잡러·작가강사·AI
   변경사항(v2.1): 두 번째 명함부터 설치가 안 되던 문제 수정 — 명함별 앱 정보 파일(manifest-*.webmanifest) 4개로 분리,
                   예전 주소로 들어오면 명함별 앱 주소(/c/…/)로 자동 이동
@@ -88,6 +89,7 @@ const CARDS = [
    · 홈 화면 앱 주소 : /c/general/ , /c/lecture/ , /c/ai/     (명함마다 따로 설치되도록) */
 const PAGE_Q = (function(){
   var m = location.pathname.match(/^\/c\/([a-z-]+)\/?$/);
+  if (m && m[1] === 'maker') return new URLSearchParams('mode=maker');   // 명함 보내기 앱
   var c = m && CARDS.find(function(x){ return x.key === m[1]; });
   if (c) return new URLSearchParams('v=' + c.v + (c.tel ? '&tel=1' : ''));
   return new URLSearchParams(location.search);
@@ -117,7 +119,16 @@ const CARD = (function(){
    · 앱 정보는 manifest-명함이름.webmanifest 파일에 들어 있습니다. */
 (function(){
   try{
-    if (PAGE_Q.get('mode') === 'maker') return;
+    if (PAGE_Q.get('mode') === 'maker') {                        // 명함 보내기 앱 (나만 쓰는 화면)
+      if (location.pathname !== '/c/maker/' && window.self === window.top) { location.replace('/c/maker/'); return; }
+      var ml = document.createElement('link');
+      ml.rel = 'manifest'; ml.href = '/manifest-maker.webmanifest';
+      document.head.appendChild(ml);
+      var mt = document.createElement('meta');
+      mt.name = 'apple-mobile-web-app-title'; mt.content = '명함 보내기';
+      document.head.appendChild(mt);
+      return;
+    }
     var home = '/c/' + CARD.key + '/';
     if (location.pathname !== home && window.self === window.top) {   // 관리 화면 미리보기 안에서는 옮기지 않음
       location.replace(home + location.hash);
@@ -464,6 +475,20 @@ body.is-maker > header, body.is-maker > main{display:none}
 .mk-right .cap{text-align:center;font-size:.78rem;color:var(--sage);margin-top:8px}
 .mk-note{font-size:.78rem;color:var(--sage);line-height:1.6}
 
+.mk-install{font-size:.8rem;min-height:34px;padding:.35em .8em}
+.mk-install-msg{font-size:.82rem;color:var(--moss);line-height:1.55;margin:-10px 0 14px}
+.mk-install-msg:empty{display:none}
+.chips.mk-big{display:grid;grid-template-columns:1fr;gap:8px}
+.chips.mk-big button{font-size:1rem;min-height:48px;text-align:left;padding:.55em 1em;border-radius:8px}
+.mk-send{
+  display:block;width:100%;margin-top:14px;
+  font:inherit;font-size:1.08rem;font-weight:700;
+  color:#191600;background:#FEE500;border:0;border-radius:10px;
+  min-height:56px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.mk-send:active{transform:translateY(1px)}
+.mk-send-msg{font-size:.84rem;color:var(--moss);line-height:1.55;margin-top:10px}
+@media (min-width:700px){ .chips.mk-big{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:560px){
   .mk-row > .k{flex-basis:100%}
   .mk-qr{width:100%;max-width:260px;margin:0 auto}
@@ -606,7 +631,7 @@ body.is-maker > header, body.is-maker > main{display:none}
       <button type="button" class="act" id="btn-home">앱으로 저장</button>
     </div>
     <div class="act-msg" id="act-msg" role="status" aria-live="polite"></div>
-    <div class="ver">v2.2 · 2026.12</div>
+    <div class="ver">v2.3 · 2026.12</div>
   </footer>
 
 </div>
@@ -626,19 +651,23 @@ body.is-maker > header, body.is-maker > main{display:none}
 <div id="maker">
   <div class="mk">
     <div class="mk-head">
-      <h1>명함 관리</h1>
-      <span>고르면 아래가 바로 바뀝니다</span>
+      <h1>명함 보내기</h1>
+      <button type="button" class="btn ghost mk-install" id="mk-install">이 화면을 앱으로 저장</button>
     </div>
+    <p class="mk-install-msg" id="mk-install-msg" role="status" aria-live="polite"></p>
 
     <div class="mk-grid">
       <div class="mk-left">
 
+        <div class="mk-card mk-sendcard">
+          <h2>1 · 명함 고르고 보내기</h2>
+          <div class="chips mk-big" id="mk-presets"></div>
+          <button type="button" class="mk-send" id="mk-send">카톡으로 보내기</button>
+          <p class="mk-send-msg" id="mk-send-msg" role="status" aria-live="polite">버튼을 누르고 카카오톡 → 받을 사람을 고르면 됩니다.</p>
+        </div>
+
         <div class="mk-card">
-          <h2>1 · 고르기</h2>
-          <div class="mk-row">
-            <span class="k">빠른 선택</span>
-            <div class="chips" id="mk-presets"></div>
-          </div>
+          <h2>세부 설정</h2>
           <div class="mk-row">
             <span class="k">명함</span>
             <div class="seg" id="mk-v">
@@ -660,7 +689,7 @@ body.is-maker > header, body.is-maker > main{display:none}
         </div>
 
         <div class="mk-card">
-          <h2>2 · 결과</h2>
+          <h2>2 · QR · 문구</h2>
           <div class="mk-out">
             <div class="mk-qr">
               <canvas id="mk-canvas" width="900" height="1120" aria-label="QR 코드"></canvas>
@@ -923,7 +952,7 @@ body.is-maker > header, body.is-maker > main{display:none}
      ═══════════════════════════════════════ */
   function startMaker(){
     document.body.classList.add('is-maker');
-    document.title = '명함 관리 | 한덕환';
+    document.title = '명함 보내기 | 한덕환';
     const meta = document.createElement('meta');
     meta.name = 'robots'; meta.content = 'noindex';
     document.head.appendChild(meta);
@@ -986,7 +1015,7 @@ body.is-maker > header, body.is-maker > main{display:none}
       $('mk-url').href = u;
       $('mk-msg').textContent = message();
 
-      const src = location.pathname + query();
+      const src = '/' + query();
       if (src !== lastFrame) { $('mk-frame').src = src; lastFrame = src; }
       draw();
     }
@@ -1027,6 +1056,38 @@ body.is-maker > header, body.is-maker > main{display:none}
       t.remove();
     }
     $('mk-copy-msg').addEventListener('click', e => copy(message(), e.currentTarget));
+
+    /* 카톡으로 보내기 — 폰의 '공유' 창을 열어 카카오톡(또는 문자)으로 바로 보냄 */
+    const sendMsg = $('mk-send-msg');
+    $('mk-send').addEventListener('click', async () => {
+      const text = message();
+      if (navigator.share) {
+        try { await navigator.share({ text }); sendMsg.textContent = '보냈습니다 ✓ 다른 분께 보내려면 다시 누르세요.'; }
+        catch (e) { if (e && e.name !== 'AbortError') fallbackSend(text); }
+      } else fallbackSend(text);
+    });
+    function fallbackSend(text){
+      copy(text, $('mk-copy-msg'));
+      sendMsg.textContent = '공유 창을 열 수 없는 화면이라 문구를 복사했습니다. 카카오톡 대화창에 붙여넣어 보내세요.';
+    }
+
+    /* 이 화면을 앱으로 저장 (내 폰에만) */
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const inApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (inApp) $('mk-install').hidden = true;
+    $('mk-install').addEventListener('click', async () => {
+      const p = window.__bip, box = $('mk-install-msg');
+      if (p) {
+        window.__bip = null;
+        try { p.prompt(); const r = await p.userChoice;
+          if (r && r.outcome === 'accepted') box.textContent = '설치되었습니다 ✓ 앱 목록의 "명함 보내기" 아이콘으로 여세요.'; } catch(e) {}
+        return;
+      }
+      box.textContent = isIOS
+        ? "Safari 아래쪽 공유 버튼(네모에 위쪽 화살표) → '홈 화면에 추가' → '추가'를 누르세요."
+        : "브라우저 ⋮ 메뉴 → '홈 화면에 추가'(또는 '앱 설치')를 누르세요.";
+    });
     $('mk-copy-url').addEventListener('click', e => copy(url(), e.currentTarget));
     $('mk-save').addEventListener('click', () => {
       const a = document.createElement('a');
