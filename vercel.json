@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/c/:card", "destination": "/index.html" },
+    { "source": "/c/:card/", "destination": "/index.html" }
+  ]
+}
