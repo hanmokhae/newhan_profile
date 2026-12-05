@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <!--
   newhan_profile — 한덕환 개인 홈페이지
-  버전: v1.6
-  업데이트: 2026-10-11
+  버전: v1.7
+  업데이트: 2026-12-05
+  변경사항(v1.7):
+   · 페이지 맨 아래에 버튼 2개 추가 — [연락처 저장] [홈 화면에 추가]
+   · 연락처 저장: 전화번호는 주소에 tel=1 이 있는 명함에서만 함께 저장됨
+   · 홈 화면 추가: 안드로이드는 바로 설치창, 아이폰은 3단계 안내창 / 아이콘 파일 3개 추가
   변경사항(v1.6): 이메일을 누르면 주소가 복사됨 (전화·유튜브·브런치는 기존 링크 유지)
   변경사항(v1.5):
    · 유튜브작가(?v=life) / AI컨설턴트(?v=biz) 명함 완전 분리 — 문구는 그대로, 섹션 순서만 다르게
@@ -19,6 +23,7 @@
 <meta property="og:title" content="한덕환 | 이제는, 좋아하는 일만 하는 사람">
 <meta property="og:description" content="small N잡러 한덕환 — AI컨설턴트 · 유튜브작가 · 수필작가 · 길여행가 · 전문강사">
 <meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +53,20 @@ const ORDER = {
   life: ["write", "band:bandNamsan", "now", "proof", "ai", "before", "band:bandMokpo", "contact"],
   biz : ["ai", "before", "proof", "band:bandHongneung", "now", "write", "contact"]
 };
+
+/* ▼ [연락처 저장] · [홈 화면에 추가] 버튼에 쓰이는 내용 ▼
+   · 이메일·전화번호·유튜브·브런치 주소는 여기가 아니라, 아래쪽 '맺음(연락처)' 부분을
+     고치시면 자동으로 따라옵니다.
+   · 전화번호는 주소에 tel=1 이 있는 명함에서만 연락처에 함께 저장됩니다. */
+const CARD_INFO = {
+  name      : "한덕환",
+  family    : "한",                 // 성
+  given     : "덕환",               // 이름
+  title     : { life: "유튜브작가", biz: "AI컨설턴트" },   // 연락처 '직함' 칸 (명함 종류별)
+  note      : "small N잡러",        // 연락처 '메모' 칸
+  fileName  : "han-deokhwan",       // 내려받는 연락처 파일 이름 (영문으로 두세요 — 한글이면 확장자가 사라질 수 있음)
+  homeLabel : "한덕환 명함"          // 홈 화면 아이콘 아래에 보이는 이름
+};
 /* ▲▲▲ 여기까지 ▲▲▲ */
 
 /* 첫 화면 배경을 페이지 읽는 즉시 내려받기 시작 (빨리 뜨게 하는 장치) */
@@ -61,6 +80,35 @@ const ORDER = {
       l.rel = 'preload'; l.as = 'image'; l.href = src; l.fetchPriority = 'high';
       document.head.appendChild(l);
     }
+  }catch(e){}
+})();
+
+/* 홈 화면에 추가 준비 — 지금 보고 있는 명함 주소가 그대로 홈 화면 아이콘의 주소가 됩니다 */
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; });
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    if (q.get('mode') === 'maker') return;
+    var abs = function(p){ return new URL(p, location.href).href; };
+    var label = CARD_INFO.homeLabel;
+    var manifest = {
+      name: label, short_name: label,
+      start_url: location.href.split('#')[0],
+      scope: location.origin + '/',
+      display: 'standalone', lang: 'ko',
+      background_color: '#EFF1EC', theme_color: '#16241D',
+      icons: [
+        { src: abs('icon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+        { src: abs('icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+      ]
+    };
+    var link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'}));
+    document.head.appendChild(link);
+    var t = document.createElement('meta');
+    t.name = 'apple-mobile-web-app-title'; t.content = label;
+    document.head.appendChild(t);
   }catch(e){}
 })();
 </script>
@@ -274,6 +322,44 @@ footer .row{font-size:.95rem;color:var(--moss);margin-bottom:.3em}
 }
 .copy-ok.on{opacity:1}
 footer .ver{font-size:.72rem;color:var(--sage);margin-top:.8em;letter-spacing:.03em}
+
+/* 하단 버튼 2개 : 연락처 저장 · 홈 화면에 추가 */
+.actions{display:flex;gap:10px;margin-top:1.2em}
+.act{
+  flex:1 1 0;min-width:0;
+  font:inherit;font-size:.92rem;font-weight:600;line-height:1.25;
+  color:var(--white);background:var(--ink);
+  border:1px solid var(--ink);border-radius:4px;
+  padding:.8em .5em;min-height:46px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.act:hover{background:var(--moss);border-color:var(--moss)}
+.act:active{transform:translateY(1px)}
+.act[hidden]{display:none}
+.act-msg{font-size:.82rem;line-height:1.55;color:var(--moss);margin-top:.7em;min-height:1.3em}
+
+/* 홈 화면 추가 안내창 */
+.sheet-bg{
+  position:fixed;inset:0;z-index:50;
+  display:none;align-items:flex-end;justify-content:center;
+  background:rgba(12,24,18,.55);
+}
+.sheet-bg.on{display:flex}
+.sheet{
+  width:100%;max-width:480px;background:var(--white);color:var(--ink);
+  border-radius:14px 14px 0 0;
+  padding:22px 22px calc(22px + env(safe-area-inset-bottom));
+  max-height:85vh;overflow:auto;
+}
+.sheet h3{font-family:var(--f-disp);font-weight:700;font-size:1.2rem;line-height:1.4;margin-bottom:.7em}
+.sheet ol{margin:0 0 .9em 1.3em}
+.sheet li{font-size:.96rem;line-height:1.55;margin-bottom:.45em;padding-left:.2em}
+.sheet .note{font-size:.84rem;color:var(--moss);line-height:1.55;margin-bottom:1em}
+.sheet .close{width:100%}
+@media (min-width:600px){
+  .sheet-bg{align-items:center}
+  .sheet{border-radius:12px}
+}
 #tel{display:none}
 #tel.on{display:block}
 
@@ -493,11 +579,26 @@ body.is-maker > header, body.is-maker > main{display:none}
       <a href="https://brunch.co.kr/@2beendaddy" target="_blank" rel="noopener">브런치 투빈대디</a>
     </div>
     <div class="row" id="tel"><a href="tel:010-3280-4309">010-3280-4309</a></div>
-    <div class="ver">v1.6 · 2026.10</div>
+    <div class="actions">
+      <button type="button" class="act" id="btn-contact">연락처 저장</button>
+      <button type="button" class="act" id="btn-home">홈 화면에 추가</button>
+    </div>
+    <div class="act-msg" id="act-msg" role="status" aria-live="polite"></div>
+    <div class="ver">v1.7 · 2026.12</div>
   </footer>
 
 </div>
 </main>
+
+<!-- ══ 홈 화면 추가 안내창 ══ -->
+<div class="sheet-bg" id="sheet-bg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h3 id="sheet-title"></h3>
+    <ol id="sheet-steps"></ol>
+    <p class="note" id="sheet-note"></p>
+    <button type="button" class="act close" id="sheet-close">닫기</button>
+  </div>
+</div>
 
 <!-- ══ 명함 관리 화면 (?mode=maker) — 나만 쓰는 화면 ══ -->
 <div id="maker">
@@ -653,6 +754,123 @@ body.is-maker > header, body.is-maker > main{display:none}
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done, () => fallback(text));
       } else fallback(text);
+    });
+  })();
+
+  /* ─── 하단 버튼 : [연락처 저장] [홈 화면에 추가] ─── */
+  (function(){
+    const btnContact = document.getElementById('btn-contact');
+    const btnHome    = document.getElementById('btn-home');
+    const msgBox     = document.getElementById('act-msg');
+    if (!btnContact || !btnHome) return;
+
+    const ua        = navigator.userAgent;
+    const isIOS     = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isSamsung = /SamsungBrowser/i.test(ua);
+    const isInApp   = /KAKAOTALK|NAVER\(inapp|DaumApps|Instagram|FBAN|FBAV|Line\/|\bwv\b/i.test(ua);  // 카톡·네이버 등 '앱 안의 브라우저'
+    const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    const withTel   = q.get('tel') === '1';
+
+    let msgTimer;
+    const say = (text, ms) => {
+      msgBox.textContent = text;
+      clearTimeout(msgTimer);
+      if (ms) msgTimer = setTimeout(() => { msgBox.textContent = ''; }, ms);
+    };
+
+    /* ① 연락처 저장 ─ 연락처 파일(.vcf)을 만들어 폰의 연락처 앱으로 넘깁니다 */
+    const esc = s => String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+    function buildVcard(){
+      const mail  = document.getElementById('copy-mail').dataset.mail;
+      const telEl = document.querySelector('#tel a');
+      const L = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'N:' + esc(CARD_INFO.family) + ';' + esc(CARD_INFO.given) + ';;;',
+        'FN:' + esc(CARD_INFO.name),
+        'TITLE:' + esc(CARD_INFO.title[kind]),
+        'EMAIL;TYPE=INTERNET:' + mail
+      ];
+      if (withTel && telEl) L.push('TEL;TYPE=CELL,VOICE:' + telEl.textContent.trim());   // 전화번호는 tel=1 일 때만
+      L.push('URL:' + location.origin + location.pathname + '?v=' + kind + (withTel ? '&tel=1' : ''));
+      document.querySelectorAll('footer a[href^="http"]').forEach(a => L.push('URL:' + a.getAttribute('href')));
+      L.push('NOTE:' + esc(CARD_INFO.note), 'END:VCARD');
+      return L.join('\r\n') + '\r\n';
+    }
+    btnContact.addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([buildVcard()], { type: 'text/vcard;charset=utf-8' }));
+      if (isIOS) {
+        location.href = url;                                  // 아이폰: 연락처 추가 화면이 바로 열림
+      } else {
+        const a = document.createElement('a');                // 안드로이드·컴퓨터: 파일로 내려받기
+        a.href = url; a.download = CARD_INFO.fileName + '.vcf';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      let m = isIOS     ? "연락처 화면이 열리면 '새로운 연락처 생성'을 눌러 주세요."
+            : isAndroid ? "내려받은 연락처 파일(.vcf)을 열어 '저장'을 눌러 주세요."
+            :             "내려받은 .vcf 파일을 열면 연락처에 추가됩니다.";
+      if (isInApp) m += " 저장 화면이 안 열리면 오른쪽 위(또는 아래) ⋯ 메뉴에서 '다른 브라우저로 열기'를 누른 뒤 다시 눌러 주세요.";
+      say(m, 9000);
+    });
+
+    /* ② 홈 화면에 추가 */
+    const sheetBg = document.getElementById('sheet-bg');
+    const sheetTitle = document.getElementById('sheet-title');
+    const sheetSteps = document.getElementById('sheet-steps');
+    const sheetNote  = document.getElementById('sheet-note');
+    const sheetClose = document.getElementById('sheet-close');
+
+    function guide(){
+      if (isInApp) return { title: '다른 브라우저에서 열어 주세요', steps: [
+        '화면 오른쪽 위(또는 아래)의 ⋯ 메뉴를 누릅니다.',
+        isIOS ? "'Safari로 열기'를 누릅니다." : "'다른 브라우저로 열기'(또는 'Chrome으로 열기')를 누릅니다.",
+        "열린 화면에서 '홈 화면에 추가' 버튼을 다시 누릅니다."
+      ], note: '지금 보고 있는 화면은 카카오톡·네이버 같은 앱 안의 화면이라 홈 화면에 바로 추가할 수 없습니다.' };
+      if (isIOS) return { title: '아이폰에서 홈 화면에 추가', steps: [
+        '화면의 공유 버튼(네모에 위쪽 화살표)을 누릅니다. 안 보이면 ⋯ 메뉴를 먼저 누릅니다.',
+        "목록에서 '홈 화면에 추가'를 누릅니다. (목록을 위로 밀면 나옵니다)",
+        "오른쪽 위 '추가'를 누르면 끝입니다."
+      ], note: '아이폰은 애플 정책상 웹페이지가 대신 추가해 줄 수 없어, 이 세 단계만 직접 눌러 주셔야 합니다.' };
+      if (isSamsung) return { title: '삼성 인터넷에서 홈 화면에 추가', steps: [
+        '화면 아래의 ≡ 메뉴를 누릅니다.',
+        "'현재 페이지 추가' → '홈 화면'을 누릅니다.",
+        "'추가'를 누르면 끝입니다."
+      ], note: '' };
+      if (isAndroid) return { title: '홈 화면에 추가하는 방법', steps: [
+        '화면 오른쪽 위의 ⋮ 메뉴를 누릅니다.',
+        "'홈 화면에 추가'(또는 '앱 설치')를 누릅니다.",
+        "'추가'(또는 '설치')를 누르면 끝입니다."
+      ], note: '' };
+      return { title: '휴대폰에서 이용해 주세요', steps: [
+        '휴대폰 카메라로 QR 코드를 찍어 명함을 연 뒤 이 버튼을 눌러 주세요.',
+        '컴퓨터 크롬에서는 주소창 오른쪽의 설치 아이콘(⊕)으로도 추가할 수 있습니다.'
+      ], note: '' };
+    }
+    function openSheet(){
+      const g = guide();
+      sheetTitle.textContent = g.title;
+      sheetSteps.textContent = '';
+      g.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; sheetSteps.appendChild(li); });
+      sheetNote.textContent = g.note; sheetNote.hidden = !g.note;
+      sheetBg.classList.add('on'); sheetClose.focus();
+    }
+    function closeSheet(){ sheetBg.classList.remove('on'); btnHome.focus(); }
+    sheetClose.addEventListener('click', closeSheet);
+    sheetBg.addEventListener('click', e => { if (e.target === sheetBg) closeSheet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetBg.classList.contains('on')) closeSheet(); });
+
+    if (isStandalone) btnHome.hidden = true;                  // 이미 홈 화면에서 열었다면 버튼 숨김
+    window.addEventListener('appinstalled', () => { say('홈 화면에 추가되었습니다 ✓', 6000); btnHome.hidden = true; });
+
+    btnHome.addEventListener('click', async () => {
+      const p = window.__bip;
+      if (p) {                                                // 안드로이드 크롬 : 설치창이 바로 뜸
+        window.__bip = null;
+        try { p.prompt(); await p.userChoice; } catch(e) {}
+        return;
+      }
+      openSheet();                                            // 그 외 : 안내창
     });
   })();
 
