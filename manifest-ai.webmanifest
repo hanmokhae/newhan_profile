@@ -1,0 +1,31 @@
+{
+  "id": "/c/ai/",
+  "name": "한덕환|AI컨설턴트",
+  "short_name": "한덕환|AI컨설턴트",
+  "start_url": "/c/ai/",
+  "scope": "/c/ai/",
+  "display": "standalone",
+  "lang": "ko",
+  "background_color": "#EFF1EC",
+  "theme_color": "#16241D",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

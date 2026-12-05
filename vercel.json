@@ -2,5 +2,11 @@
   "rewrites": [
     { "source": "/c/:card", "destination": "/index.html" },
     { "source": "/c/:card/", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.webmanifest",
+      "headers": [ { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" } ]
+    }
   ]
 }
